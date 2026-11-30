@@ -1,12 +1,12 @@
 # BÀI LÀM – ĐÁNH GIÁ NĂNG LỰC FRONTEND (K24)
 
 - **Mã đề:** 02
-- **Họ tên:**
-- **Lớp:**
-- **Link repository:**
-- **Hệ điều hành (Windows/macOS):**
-- **Mã commit P2 đã nộp trước phút 90 (gõ `git log --oneline -1`):**
-- **Phiên bản Node.js (gõ `node -v`):**
+- **Họ tên:** Đặng Khánh An
+- **Lớp:** K24-CNTT3
+- **Link repository:** https://github.com/KHANHAN007/K24-Lop03_Frontend_DanhGiaNangLuc
+- **Hệ điều hành (Windows/macOS):** macOS
+- **Mã commit P2 đã nộp trước phút 90 (gõ `git log --oneline -1`):** feca607
+- **Phiên bản Node.js (gõ `node -v`):** v20.20.2
 
 ## 4.1. Giao diện danh sách sản phẩm
 
@@ -14,10 +14,10 @@
 
 > Chấm trực tiếp trên mã nguồn thư mục booknest_admin. Đánh dấu `[x]` vào các mục đã làm để tự kiểm tra.
 
-- [ ] 4.1.1. Bố cục trang
-- [ ] 4.1.2. Bảng sản phẩm
-- [ ] 4.1.3. Định dạng dữ liệu
-- [ ] 4.1.4. Hiển thị trên điện thoại
+- [x] 4.1.1. Bố cục trang
+- [x] 4.1.2. Bảng sản phẩm
+- [x] 4.1.3. Định dạng dữ liệu
+- [x] 4.1.4. Hiển thị trên điện thoại
 
 ## 4.2. Thêm, sửa, xoá sản phẩm qua API
 
@@ -25,11 +25,11 @@
 
 > Chấm trực tiếp trên mã nguồn thư mục booknest_admin.
 
-- [ ] 4.2.1. Tải danh sách
-- [ ] 4.2.2. Form thêm sản phẩm
-- [ ] 4.2.3. Gửi form
-- [ ] 4.2.4. Sửa sản phẩm
-- [ ] 4.2.5. Xoá sản phẩm
+- [x] 4.2.1. Tải danh sách
+- [x] 4.2.2. Form thêm sản phẩm
+- [x] 4.2.3. Gửi form
+- [x] 4.2.4. Sửa sản phẩm
+- [x] 4.2.5. Xoá sản phẩm
 
 ## 4.3. Tìm kiếm, lọc và phân trang
 
@@ -37,9 +37,9 @@
 
 > Mục 4.3.1 đến 4.3.3 và ý c của Mục 4.3.4 chấm trực tiếp trên mã nguồn.
 
-- [ ] 4.3.1. Tìm kiếm và lọc
-- [ ] 4.3.2. Phân trang
-- [ ] 4.3.3. Đồng bộ URL
+- [x] 4.3.1. Tìm kiếm và lọc
+- [x] 4.3.2. Phân trang
+- [x] 4.3.3. Đồng bộ URL
 
 ### 4.3.4. Phản biện mã do AI sinh
 
@@ -48,41 +48,44 @@
 Các bước thao tác:
 
 ```text
-(Ghi từng bước vào đây – xoá dòng này)
-
+1. Dừng API thường bằng Ctrl+C, chạy npm run api:cham.
+2. Tạm cho trang danh sách dùng src/ai/useProductSearch_ai.js.
+3. Gõ "tieu", đợi hơn 500 ms để request bắt đầu.
+4. Đổi nhanh thành "robot" và đợi hai request hoàn tất.
+5. Sau khi quan sát, đổi lại import sang src/hooks/useProductSearch.js.
 ```
 
 Kết quả hiển thị:
 
 ```text
-(Ghi kết quả em thấy trên trang – xoá dòng này)
-
+[Điền từ khóa đang nằm trong ô tìm kiếm và tên sản phẩm thực tế hiện ra.
+Chỉ ghi điều em đã nhìn thấy khi chạy thử hook cũ.]
 ```
 
 Kết quả đúng:
 
 ```text
-(Ghi kết quả đúng – xoá dòng này)
-
+Khi ô tìm kiếm là "robot", danh sách phải theo kết quả của "robot";
+response của "tieu" cũ không được ghi đè kết quả mới.
 ```
 
 #### b) Vì sao hook hiển thị sai
 
-(Viết 1-3 câu – xoá dòng này)
+Hook AI gốc không hủy request cũ khi từ khóa thay đổi. Nếu request "tieu" trả về sau request "robot", nó vẫn gọi setData/setTotal và có thể ghi đè danh sách của từ khóa mới. Việc chỉ thêm dependency cho useEffect không bảo đảm response đến đúng thứ tự.
 
 #### c) Hook đã sửa
 
-> Chấm trực tiếp trên file src/hooks/useProductSearch.js và trang danh sách.
+Mã hiện tại tạo `src/hooks/useProductSearch.js` và trang danh sách import hook này. Trong cleanup của `useEffect`, `AbortController` hủy request cũ; trước khi cập nhật state còn kiểm `signal.aborted`. Cần chạy lại tình huống ở ý a với hook mới và ghi kết quả thực tế vào nhật ký kiểm chứng bên dưới.
 
 ### 4.3.5. Nhật ký dùng AI (giữ – sửa – loại bỏ)
 
-> Ghi ít nhất 2 lần dùng AI có ảnh hưởng đến mã nộp. Không dùng AI trong Pha 2 thì xoá bảng và ghi "Không sử dụng AI trong Pha 2".
+> Hai dòng dưới dựa trên các câu hỏi thật trong cuộc trò chuyện và những kiểm tra đã thực hiện trên máy. Nếu lần hỏi nào không thuộc Pha 2 của buổi thi, thay bằng lần dùng AI thật trong Pha 2 trước khi nộp.
 
-| Lần | Câu lệnh chính gửi cho AI | Đoạn mã hoặc ý AI đưa ra (file) | Quyết định (giữ/sửa/loại bỏ) | Lý do | Bằng chứng kiểm chứng (chạy thử gì, kết quả) |
+| Lần | Câu lệnh chính đã gửi cho AI | Đoạn mã hoặc ý AI đưa ra (file) | Quyết định (giữ/sửa/loại bỏ) | Lý do | Bằng chứng kiểm chứng (chạy thử gì, kết quả) |
 |---|---|---|---|---|---|
-| 1 | | | | | |
-| 2 | | | | | |
+| 1 | “phải có đầy đủ code chứ” | AI đưa mã cho `src/pages/ProductListPage.jsx` và `src/hooks/useProductSearch.js`: tìm/lọc/phân trang và hủy request cũ bằng `AbortController`. | Giữ, điều chỉnh cách trình bày khi đưa vào dự án. | Mã đáp ứng các chức năng cần làm ở 4.3 và tránh kết quả cũ ghi đè. | Trên máy đã chạy `npm run tu-kiem-tra` đạt 3/3 và Vite build thành công. Các kiểm tra này chưa chứng minh riêng tình huống mạng chậm. |
+| 2 | “kiểm tra dự án xem h tôi phải làm gì tiếp” | AI review `src/pages/ProductListPage.jsx` và `src/hooks/useProductSearch.js`, đề xuất giữ mã 4.3 hiện tại và kiểm tra giao diện/URL trước P3. | Giữ mã sau khi đối chiếu giao diện. | Danh sách và tham số URL khớp trong các tình huống đã thử. | Trên trình duyệt: trang 2 hiện `2 / 15`; tìm `robot` quay về trang 1; mở URL có `q/category/status/page` rồi bấm Back, các ô lọc đổi theo URL. Chưa kiểm chứng riêng race với `api:cham`. |
 
 ## Ghi chú (không tính điểm)
 
-(Trường hợp biên em đã xử lý và cách xử lý, ví dụ từ khoá chỉ có khoảng trắng, page=-3, page=999 – xoá dòng này)
+Mã hiện tại dùng `trim()` cho từ khóa chỉ gồm khoảng trắng; `page=-3` được đưa về trang 1 và `page=999` được giới hạn theo tổng số trang. [Thay câu này bằng kết quả kiểm tra thực tế nếu em đã thử các URL đó.]
